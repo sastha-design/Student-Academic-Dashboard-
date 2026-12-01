@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Student Academic Dashboard mini project">
+  <title>Student Academic Dashboard</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="loginView" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <div class="logo large">SD</div><p class="eyebrow">STUDENT PORTAL</p><h1>Welcome back</h1>
+    <p class="muted">Sign in to view your academic progress.</p>
+    <label>Student name<input id="studentName" required value="Alex Student" autocomplete="name"></label>
+    <label>Student ID<input id="studentId" required value="STU2026001"></label>
+    <button class="primary full" type="submit">Open dashboard</button>
+    <small class="hint">Demo login — any non-empty name and ID will work.</small>
+  </form>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">SD</div><div><b>StudyDesk</b><small>Academic portal</small></div></div>
+    <nav>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#attendance">◷ <span>Attendance</span></a>
+      <a class="nav" href="#marks">▤ <span>Marks & grades</span></a>
+      <a class="nav" href="#assignments">☷ <span>Assignments</span></a>
+      <a class="nav" href="#exams">▣ <span>Exam timetable</span></a>
+    </nav>
+    <div class="side-bottom"><small>MINI PROJECT · 2026–27</small><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="welcomeTitle">Good morning!</h1><p class="muted">Here is your academic overview.</p></div>
+      <div class="user-chip"><div class="avatar">AS</div><div><b id="headerName">Alex Student</b><small id="headerId">STU2026001</small></div></div>
+    </header>
+    <section id="overview" class="stats">
+      <article class="stat"><div class="stat-icon purple">◷</div><span>Attendance</span><strong id="attendanceValue">86%</strong><small>Target: 75% minimum</small></article>
+      <article class="stat"><div class="stat-icon blue">▤</div><span>Average marks</span><strong id="averageValue">82%</strong><small>Across all subjects</small></article>
+      <article class="stat"><div class="stat-icon orange">☷</div><span>Pending assignments</span><strong id="pendingValue">2</strong><small>Need your attention</small></article>
+      <article class="stat"><div class="stat-icon green">▣</div><span>Upcoming exams</span><strong id="examValue">3</strong><small>Scheduled examinations</small></article>
+    </section>
+    <section class="two-col">
+      <article class="panel"><div class="panel-heading"><div><h2>Academic performance</h2><p class="muted">Subject-wise marks percentage</p></div><span class="tag">Semester 3</span></div><div id="barChart" class="bar-chart" aria-label="Subject marks chart"></div></article>
+      <article class="panel"><div class="panel-heading"><div><h2>Attendance summary</h2><p class="muted">Classes attended</p></div></div><div class="donut-wrap"><div id="donut" class="donut"><div><b id="donutValue">86%</b><small>Present</small></div></div></div><div class="key"><span><i class="dot present"></i>Present</span><span><i class="dot absent"></i>Absent</span></div></article>
+    </section>
+    <section id="attendance" class="panel section">
+      <div class="panel-heading"><div><h2>Attendance tracker</h2><p class="muted">Add and review your class attendance.</p></div></div>
+      <form id="attendanceForm" class="form-row">
+        <label>Subject<select id="attendanceSubject"><option>Mathematics</option><option>Web Technology</option><option>Database Management</option><option>Computer Networks</option><option>Java Programming</option></select></label>
+        <label>Date<input id="attendanceDate" type="date" required></label>
+        <label>Status<select id="attendanceStatus"><option>Present</option><option>Absent</option></select></label>
+        <button class="primary">Add record</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Status</th><th></th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+    </section>
+    <section id="marks" class="panel section">
+      <div class="panel-heading"><div><h2>Marks & grades</h2><p class="muted">Internal assessment results.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Marks</th><th>Maximum</th><th>Percentage</th><th>Grade</th></tr></thead><tbody id="marksTable"></tbody></table></div>
+    </section>
+    <section id="assignments" class="panel section">
+      <div class="panel-heading"><div><h2>Assignment manager</h2><p class="muted">Keep track of your coursework.</p></div></div>
+      <form id="assignmentForm" class="form-row">
+        <label class="grow">Assignment title<input id="assignmentTitle" placeholder="Enter assignment title" required maxlength="90"></label>
+        <label>Due date<input id="assignmentDue" type="date" required></label>
+        <button class="primary">Add assignment</button>
+      </form><div id="assignmentList" class="assignment-list"></div>
+    </section>
+    <section id="exams" class="panel section">
+      <div class="panel-heading"><div><h2>Examination timetable</h2><p class="muted">Upcoming semester examinations.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Time</th><th>Venue</th></tr></thead><tbody id="examTable"></tbody></table></div>
+    </section>
+    <footer>StudyDesk Student Academic Dashboard · Front-end mini project</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
